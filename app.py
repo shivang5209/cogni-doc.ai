@@ -43,53 +43,111 @@ st.set_page_config(
 
 CSS = """
 <style>
+[data-testid="stAppViewContainer"] { background: #F6F8FC; }
+[data-testid="stHeader"] { background: #F6F8FC; }
+.block-container { max-width: 1160px; padding-top: 3.25rem; padding-bottom: 3rem; }
+[data-testid="stSidebar"] {
+    background: #FFFFFF;
+    border-right: 1px solid #E4E8F0;
+}
 .hero {
-    padding: 1.6rem 1.8rem;
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    align-items: center;
+    padding: 1.65rem 1.8rem;
+    gap: 1.5rem;
+    border: 1px solid #E1E7F0;
+    border-top: 3px solid #315DE3;
     border-radius: 16px;
-    background: linear-gradient(90deg, #E8F0FE, #F5F8FF);
-    margin-bottom: 1.2rem;
+    background: #FFFFFF;
+    margin-bottom: 0.5rem;
+    box-shadow: 0 5px 18px rgba(25, 42, 82, 0.04);
+}
+.hero-brand { display: flex; align-items: center; gap: 0.8rem; }
+.hero-icon {
+    display: grid; place-items: center; flex: 0 0 auto;
+    width: 46px; height: 46px; border-radius: 13px;
+    background: #E8EEFF; font-size: 1.4rem;
 }
 .hero h1 {
-    margin: 0;
-    padding: 0;
-    color: #1D4ED8;
-    font-size: 3rem;
+    margin: 0; padding: 0; color: #17233D;
+    font-size: clamp(1.65rem, 3vw, 2.35rem); line-height: 1.12;
+    font-weight: 750; letter-spacing: -0.045em;
 }
-.hero p {
-    margin: 0.3rem 0 0 0;
-    color: #4B5563;
-    font-size: 1.05rem;
+.hero .brand-accent { color: #315DE3; }
+.hero .description {
+    margin: 0.65rem 0 0; color: #53627A;
+    font-size: 0.95rem; line-height: 1.5;
 }
-.hero .team {
-    margin-top: 0.8rem;
-    color: #1F2937;
-    font-size: 1rem;
+.hero .institution {
+    border-left: 1px solid #E6EAF1;
+    padding-left: 1.5rem;
 }
+.hero .college {
+    margin: 0; color: #1C2A45; font-size: 1rem;
+    line-height: 1.4; font-weight: 700;
+}
+.hero .location { color: #53627A; font-size: 0.84rem; margin: 0.2rem 0 0.7rem; }
+.hero .credits {
+    display: grid; grid-template-columns: auto 1fr;
+    column-gap: 0.65rem; row-gap: 0.3rem; margin: 0;
+    color: #475569; font-size: 0.85rem; line-height: 1.45;
+}
+.hero .credits dt { font-weight: 650; color: #334155; }
+.hero .credits dd { margin: 0; }
 .stButton > button {
-    background: #2563EB;
-    border: none;
-    border-radius: 10px;
-    padding: 0.5rem 1.5rem;
+    background: #315DE3; color: #FFFFFF; border: 1px solid #315DE3;
+    border-radius: 9px; padding: 0.6rem 1.2rem;
+    box-shadow: 0 2px 6px rgba(49, 93, 227, 0.14);
+    transition: background 140ms ease, box-shadow 140ms ease;
 }
-.stButton > button p {
-    color: white !important;
-    font-weight: 600;
+.stButton > button p { color: white !important; font-weight: 600; }
+.stButton > button:hover { background: #244AC2; border-color: #244AC2; }
+.stButton > button:focus-visible { outline: 3px solid #A5B4FC; outline-offset: 3px; }
+.stButton > button:disabled { opacity: 0.55; }
+[data-testid="stTabs"] [role="tablist"] {
+    gap: 0.3rem; background: #FFFFFF; padding: 0.4rem;
+    border: 1px solid #E1E7F0; border-radius: 12px;
 }
-.stButton > button:hover {
-    background: #1D4ED8;
+[data-testid="stTabs"] [role="tab"] {
+    border-radius: 7px; padding: 0.55rem 0.9rem;
+    font-weight: 550;
 }
-div[data-testid="stExpander"] {
-    border-radius: 12px;
+[data-testid="stTabs"] [role="tab"][aria-selected="true"] {
+    background: #E8EEFF; color: #244AC2; font-weight: 650;
+}
+[data-testid="stTabs"] [data-baseweb="tab-highlight"] { display: none; }
+[data-testid="stVerticalBlockBorderWrapper"], [data-testid="stExpander"] { border-radius: 12px; }
+[data-testid="stVerticalBlockBorderWrapper"], [data-testid="stVerticalBlock"][class*="border"] {
+    background: #FFFFFF; border-color: #E1E7F0;
+}
+[data-testid="stFileUploaderDropzone"] { border: 1px dashed #C5D0E2; border-radius: 11px; }
+[data-baseweb="input"], [data-baseweb="select"] > div { border-radius: 9px; }
+[data-testid="stMarkdownContainer"] p { line-height: 1.65; }
+@media (max-width: 850px) {
+    .hero { grid-template-columns: 1fr; padding: 1.25rem; gap: 0.9rem; }
+    .hero .institution { border-left: 0; border-top: 1px solid #E6EAF1; padding: 0.9rem 0 0; }
+}
+@media (max-width: 640px) {
+    .block-container { padding-top: 3rem; }
+    .hero-icon { width: 40px; height: 40px; }
+    [data-testid="stTabs"] [role="tab"] { padding: 0.55rem 0.6rem; }
 }
 </style>
 """
 st.markdown(CSS, unsafe_allow_html=True)
 st.markdown(
-    '<div class="hero"><h1>📘 CogniDoc AI</h1>'
-    "<p>Upload your notes. Get quizzes and "
-    "exam-ready answers.</p>"
-    '<p class="team"><b>Guide:</b> Savitri A Nawade <br>'
-    "<b>Team:</b> Shiba maheen, Pallavi , Radhika, Sneha</p></div>",
+    '<div class="hero"><div>'
+    '<div class="hero-brand">'
+    '<span class="hero-icon" aria-hidden="true">📘</span>'
+    '<h1>CogniDoc <span class="brand-accent">AI</span></h1></div>'
+    '<p class="description">Your notes. Quizzes and exam-ready answers.</p>'
+    '</div><div class="institution">'
+    '<p class="college">Guru Nanak Dev Engineering College</p>'
+    '<p class="location">Bidar, Karnataka</p>'
+    '<dl class="credits"><dt>Guide</dt><dd>Savitri A Nawade</dd>'
+    '<dt>Team</dt><dd>Shiba Maheen, Pallavi, Radhika, Sneha</dd></dl>'
+    '</div></div>',
     unsafe_allow_html=True)
 
 if not os.environ.get("GEMINI_API_KEY"):
